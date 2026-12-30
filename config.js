@@ -23,20 +23,18 @@ window.CARTA_CONFIG = {
 
   // Párrafos del mensaje (puedes agregar o quitar líneas)
   parrafos: [
-    "Quise prepararte este pequeño rincón en internet solo para ti, para recordarte lo muchísimo que te quiero y lo feliz que me hace compartir cada día contigo.",
-    "Gracias por tus sonrisas, por tu ternura, por escucharme siempre y por hacer que hasta los momentos más simples se vuelvan mis recuerdos favoritos.",
-    "Espero que cuando escanees este código vuelvas a sonreír igual de bonito que siempre. Esta es solo una notita más para que nunca olvides cuánto significas para mí."
+    " Si amor cómo te lo imaginas, la última notita no se encontraba en la cajita (y antes que empieces a leer activa la canción en la esquina), pero la tenía yo para cuando hubieras reunido todas las notas anteriores. Y es que quería decirte que eres una mujer muy preciada para mí y nunca me cansaré de agradecerte por tantos momentos e historias de felicidad.","Eres el motivo y mi motor para sentir que todo puede ir mejor, eres aquella persona en la que me siento refugiado, comprendido y amado, eres una mujer hermosa en lo físico e intelectual y también eres lo que todo hombre quisiera en su vida.","Espero que te gusten cada uno de los pequeños detalles porque no son más que unos pequeños destellos de todo el brillo que irradia mi amor por ti, y que nunca, nunca saldrás de mi corazón ❤️."
   ],
 
   // Frase destacada al final de la carta
-  mensajeFinal: "Te quiero hoy, mañana y en todas las notas que nos faltan.",
+  mensajeFinal: "Te amo hoy, mañana y en todas las notas que nos faltan.",
 
   // Botón interactivo con mensajitos sorpresa
-  textoBotonSorpresa: "Toca para un detallito extra",
+  textoBotonSorpresa: "Toca para unos pequeños mensajes de amor",
   mensajesExtra: [
-    "Vales un abrazo gigante (canjeable cuando nos veamos).",
-    "Me encanta tu risa más que cualquier canción.",
-    "Gracias por ser tú, exactamente como eres.",
+    "Eres mi luz en medio de la oscuridad.",
+    "Tu rizos me enloquecen en cada vuelta que dan.",
+    "Gracias por ser tú, y solamente tú.",
     "Un besito virtual guardado solo para ti.",
     "Prometo seguir coleccionando momentos bonitos contigo."
   ],

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una notita para ti</title>
+  <meta name="description" content="Una carta especial hecha con cariño para ti.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>💌</text></svg>">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-tema="rosa">
+  <!-- Fondo animado de corazoncitos y destellos suaves -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="intro">
+      <span class="badge" id="badgeText">Nota #9</span>
+      <h1 class="title" id="titleText">Tengo una notita para ti</h1>
+      <p class="subtitle" id="subtitleText">Toca el sobre para abrirlo</p>
+    </header>
+
+    <!-- Escena del sobre interactivo -->
+    <section class="envelope-stage" id="envelopeStage" aria-label="Sobre interactivo con una carta">
+      <button
+        type="button"
+        class="envelope-button"
+        id="envelopeButton"
+        aria-expanded="false"
+        aria-controls="letterCard"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope" id="envelope">
+          <!-- Parte trasera del sobre -->
+          <div class="envelope-back"></div>
+
+          <!-- Carta asomándose dentro del sobre -->
+          <div class="letter-peek" aria-hidden="true">
+            <div class="peek-line peek-line--short"></div>
+            <div class="peek-line"></div>
+            <div class="peek-line peek-line--mid"></div>
+            <span class="peek-heart">♥</span>
+          </div>
+
+          <!-- Solapas laterales e inferior -->
+          <div class="envelope-front">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+
+          <!-- Etiqueta del destinatario -->
+          <div class="envelope-label">
+            <span id="envelopeTo">Para: Mi persona favorita</span>
+          </div>
+
+          <!-- Estampilla tierna -->
+          <div class="envelope-stamp" aria-hidden="true">
+            <span>♥</span>
+          </div>
+
+          <!-- Solapa superior que se abre -->
+          <div class="envelope-flap"></div>
+
+          <!-- Sello de corazón -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="seal-heart" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <div class="tap-hint" id="tapHint" aria-hidden="true">
+        <span class="tap-dot"></span>
+        <span>Presiona el sello</span>
+      </div>
+    </section>
+
+    <!-- Carta desplegada -->
+    <article class="letter-card" id="letterCard" aria-hidden="true">
+      <div class="paper-tape" aria-hidden="true"></div>
+
+      <div class="letter-meta">
+        <span class="letter-date" id="letterDate">Diciembre 2026</span>
+        <span class="letter-tag" id="letterTag">Nota #9</span>
+      </div>
+
+      <p class="letter-to" id="letterTo">Para: Mi persona favorita</p>
+      <h2 class="letter-greeting" id="letterGreeting">Hola, mi vida</h2>
+
+      <div class="letter-body" id="letterBody"></div>
+
+      <div class="letter-highlight">
+        <p id="letterFinal">Te quiero hoy, mañana y en todas las notas que nos faltan.</p>
+      </div>
+
+      <div class="letter-signature">
+        <span id="letterFrom">Con todo mi cariño, Tu novio</span>
+        <span class="signature-heart" aria-hidden="true">♥</span>
+      </div>
+
+      <div class="extra-area">
+        <button type="button" class="btn-cute" id="surpriseBtn">
+          <span class="btn-icon" aria-hidden="true">✿</span>
+          <span id="surpriseBtnText">Toca para un detallito extra</span>
+        </button>
+        <p class="surprise-message" id="surpriseMessage" aria-live="polite"></p>
+      </div>
+
+      <div class="letter-footer">
+        <button type="button" class="btn-link" id="closeBtn">
+          Cerrar y volver a abrir
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -28,6 +28,9 @@
   const surpriseMessage = document.getElementById("surpriseMessage");
   const ambientLayer = document.getElementById("ambientLayer");
   const burstLayer = document.getElementById("burstLayer");
+  const bgMusic = document.getElementById("bgMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const musicLabel = document.getElementById("musicLabel");
 
   // Rellenar contenido desde config.js
   if (cfg.etiqueta) {
@@ -115,11 +118,145 @@
     }
   }
 
+  // ============================================================
+  //  Música de fondo (autoplay + inicio automático al primer toque)
+  // ============================================================
+  const musicCfg = cfg.musica || {};
+  const musicEnabled = Boolean(musicCfg.habilitada && musicCfg.archivo);
+  const musicTitle = musicCfg.titulo || "Nuestra canción";
+  const targetVolume = Math.min(1, Math.max(0, Number.isFinite(Number(musicCfg.volumen)) ? Number(musicCfg.volumen) : 0.65));
+
+  let audioAvailable = musicEnabled;
+  let userPaused = false;
+  let waitingForInteraction = false;
+  let fadeTimer = null;
+
+  function setMusicUI(isPlaying, needsTap) {
+    if (!audioAvailable) {
+      musicToggle.hidden = true;
+      return;
+    }
+    musicToggle.hidden = false;
+    musicToggle.classList.toggle("is-playing", isPlaying);
+    musicToggle.classList.toggle("needs-tap", Boolean(needsTap) && !isPlaying);
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    if (isPlaying) {
+      musicLabel.textContent = musicTitle;
+      musicToggle.setAttribute("aria-label", "Pausar música: " + musicTitle);
+    } else if (needsTap) {
+      musicLabel.textContent = "Activar música";
+      musicToggle.setAttribute("aria-label", "Reproducir música: " + musicTitle);
+    } else {
+      musicLabel.textContent = "Música pausada";
+      musicToggle.setAttribute("aria-label", "Reanudar música: " + musicTitle);
+    }
+  }
+
+  function fadeInVolume() {
+    if (fadeTimer) clearInterval(fadeTimer);
+    if (targetVolume <= 0) {
+      bgMusic.volume = 0;
+      return;
+    }
+    bgMusic.volume = 0;
+    const steps = 20;
+    const stepVal = targetVolume / steps;
+    let current = 0;
+    fadeTimer = setInterval(function () {
+      current += stepVal;
+      if (current >= targetVolume || bgMusic.paused) {
+        bgMusic.volume = targetVolume;
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      } else {
+        bgMusic.volume = current;
+      }
+    }, 60);
+  }
+
+  function startMusic() {
+    if (!audioAvailable || !bgMusic.paused) return;
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(function () {
+          waitingForInteraction = false;
+          fadeInVolume();
+          setMusicUI(true, false);
+        })
+        .catch(function () {
+          // El navegador bloqueó el autoplay con sonido: se activará al primer toque
+          waitingForInteraction = true;
+          setMusicUI(false, true);
+        });
+    } else {
+      waitingForInteraction = false;
+      fadeInVolume();
+      setMusicUI(true, false);
+    }
+  }
+
+  function toggleMusic() {
+    if (!audioAvailable) return;
+    if (bgMusic.paused) {
+      userPaused = false;
+      startMusic();
+    } else {
+      userPaused = true;
+      waitingForInteraction = false;
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      bgMusic.pause();
+      setMusicUI(false, false);
+    }
+  }
+
+  if (musicEnabled) {
+    bgMusic.src = musicCfg.archivo;
+    bgMusic.loop = musicCfg.repetir !== false;
+    bgMusic.volume = targetVolume;
+    setMusicUI(false, true);
+
+    bgMusic.addEventListener("error", function () {
+      audioAvailable = false;
+      musicToggle.hidden = true;
+      console.info(
+        "No se pudo cargar la música (" + musicCfg.archivo + "). Agrega tu archivo MP3 en la misma carpeta o revisa musica.archivo en config.js."
+      );
+    });
+
+    bgMusic.addEventListener("ended", function () {
+      if (!bgMusic.loop) setMusicUI(false, false);
+    });
+
+    musicToggle.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      toggleMusic();
+    });
+
+    // Intentar reproducir automáticamente al abrir la página
+    startMusic();
+
+    // Respaldo: si el navegador bloqueó el autoplay, inicia en el primer toque/tecla
+    function unlockOnFirstGesture(ev) {
+      if (!audioAvailable || userPaused || !bgMusic.paused || !waitingForInteraction) return;
+      if (ev.target && musicToggle.contains(ev.target)) return;
+      startMusic();
+    }
+    document.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
+  }
+
   // Abrir el sobre
   let isOpening = false;
   function openEnvelope() {
     if (isOpening || document.body.classList.contains("is-open")) return;
     isOpening = true;
+    if (audioAvailable && !userPaused && bgMusic.paused) {
+      startMusic();
+    }
     envelopeStage.classList.add("is-opening");
     spawnBurst(envelopeButton, 22);
 

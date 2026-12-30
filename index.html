@@ -16,6 +16,20 @@
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
+  <!-- Música de fondo y botón flotante -->
+  <audio id="bgMusic" preload="auto" playsinline></audio>
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggle"
+    aria-label="Reproducir o pausar música"
+    aria-pressed="false"
+    hidden
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label" id="musicLabel">Nuestra canción</span>
+  </button>
+
   <main class="page">
     <header class="intro">
       <span class="badge" id="badgeText">Nota #9</span>

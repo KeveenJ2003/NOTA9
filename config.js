@@ -42,5 +42,14 @@ window.CARTA_CONFIG = {
   ],
 
   // Botón para repetir la animación
-  textoBotonCerrar: "Cerrar y volver a abrir"
+  textoBotonCerrar: "Cerrar y volver a abrir",
+
+  // Música de fondo (coloca tu MP3 en esta misma carpeta con el nombre de abajo)
+  musica: {
+    habilitada: true,
+    archivo: "./cancion.mp3", // cambia el nombre si tu MP3 se llama distinto
+    titulo: "Nuestra canción",
+    volumen: 0.65,            // de 0.0 (silencio) a 1.0 (máximo)
+    repetir: true             // vuelve a sonar cuando termina
+  }
 };
